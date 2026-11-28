@@ -395,4 +395,18 @@ func _notification(what: int) -> void:
 
 func _unlock_web_audio() -> void:
 	AudioServer.set_bus_mute(0, false)
-	JavaScriptBridge.eval("try{var c=(window.GodotAudio&&GodotAudio.ctx)||null;if(c&&c.state!=='running'){c.resume();}}catch(e){}")
+	JavaScriptBridge.eval("""
+		try {
+			var audioElements = document.querySelectorAll('audio, video');
+			audioElements.forEach(function(el) { el.play().catch(function(){}); });
+			if (window.GodotAudio && window.GodotAudio.ctx) {
+				if (window.GodotAudio.ctx.state !== 'running') {
+					window.GodotAudio.ctx.resume();
+				}
+			}
+			if (window.AudioContext || window.webkitAudioContext) {
+				var dummy = new (window.AudioContext || window.webkitAudioContext)();
+				if (dummy.state !== 'running') { dummy.resume(); }
+			}
+		} catch(e) {}
+	""")
