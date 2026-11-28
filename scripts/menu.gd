@@ -66,8 +66,6 @@ func _ready() -> void:
 
 	_label("v0.1  -  Game Jam 2026", Vector2(480, 512), 14, Color(1, 1, 1, 0.6))
 	_lang_buttons()
-	if not Save.lang_chosen():
-		_lang_picker()
 
 	panel = Panel.new()
 	panel.position = Vector2(110, 60)

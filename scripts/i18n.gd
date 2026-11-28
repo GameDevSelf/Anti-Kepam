@@ -265,7 +265,7 @@ const EN := {
 	"\nMasa: %d": "\nTime: %d",
 }
 
-var lang := "ms"
+var lang := "en"
 
 
 func _ready() -> void:
@@ -286,7 +286,7 @@ func _ready() -> void:
 	TranslationServer.add_translation(tr_en)
 	var cfg := ConfigFile.new()
 	if cfg.load(CFG) == OK:
-		lang = cfg.get_value("game", "lang", "ms")
+		lang = cfg.get_value("game", "lang", "en")
 	set_lang(lang, false)
 
 
